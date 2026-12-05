@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-05T06:38:47.413835Z",
+  "_captured_run_id": "r_c98169dbb1bc41ffabdf7bb9865865c1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.GOLD has 30 observations and 6 variables.",
+    "NOTE: PROC HPSPLIT completed.",
+    "NOTE: The data set WORK.DOW_TA has 40 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

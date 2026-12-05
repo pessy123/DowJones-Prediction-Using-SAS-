@@ -1,0 +1,233 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample price data standing in for the CSV files (30 trading days each) */
+5
+6          data WORK.GOLD;
+7            infile datalines truncover;
+8            input Date :yymmdd10. Open High Low Close Volume;
+9            format Date yymmdd10.;
+10           datalines;
+41         ;
+42         run;
+NOTE: DATA WORK.GOLD
+
+NOTE: Processing inline DATALINES (30 lines)
+
+NOTE: The data set WORK.GOLD has 30 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+43
+44         data WORK.CRUDE;
+45           infile datalines truncover;
+46           input Date :yymmdd10. Open High Low Close Volume;
+47           format Date yymmdd10.;
+48           datalines;
+79         ;
+80         run;
+NOTE: DATA WORK.CRUDE
+
+NOTE: Processing inline DATALINES (30 lines)
+
+NOTE: The data set WORK.CRUDE has 30 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+81
+82         data WORK.DOW;
+83           infile datalines truncover;
+84           input Date :yymmdd10. Open High Low Close Volume;
+85           format Date yymmdd10.;
+86           datalines;
+117        ;
+118        run;
+NOTE: DATA WORK.DOW
+
+NOTE: Processing inline DATALINES (30 lines)
+
+NOTE: The data set WORK.DOW has 30 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+119
+120        PROC CONTENTS DATA=WORK.GOLD; RUN;
+NOTE: PROC CONTENTS data=WORK.GOLD
+
+121        PROC CONTENTS DATA=WORK.CRUDE; RUN;
+NOTE: PROC CONTENTS data=WORK.CRUDE
+
+122        PROC CONTENTS DATA=WORK.DOW; RUN;
+NOTE: PROC CONTENTS data=WORK.DOW
+
+123
+124        /* Lag Values -- Data Prep */
+125
+126        data WORK.FINAL1;
+127        set WORK.GOLD;
+128        close_gold = Close;
+129        close_pd_gold = lag(Close);
+130        high_pd_gold = lag(High);
+131        open_pd_gold = lag(Open);
+132        low_pd_gold = lag(Low);
+133        DROP Close Open High Low Close Volume;
+134        run;
+NOTE: DATA WORK.FINAL1
+
+
+NOTE: There were 30 observations read from the data set WORK.GOLD.
+NOTE: The data set WORK.FINAL1 has 30 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+135
+136
+137        data WORK.FINAL2;
+138        set WORK.CRUDE;
+139        close_crude = Close;
+140        close_pd_crude = lag(Close);
+141        high_pd_crude = lag(High);
+142        open_pd_crude = lag(Open);
+143        low_pd_crude = lag(Low);
+144        DROP Close Open High Low Close Volume;
+145        run;
+NOTE: DATA WORK.FINAL2
+
+
+NOTE: There were 30 observations read from the data set WORK.CRUDE.
+NOTE: The data set WORK.FINAL2 has 30 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+146
+147
+148        data WORK.FINAL3;
+149        set WORK.DOW;
+150        close_dow = Close;
+151        close_pd_dow = lag(Close);
+152        high_pd_dow = lag(High);
+153        open_pd_dow = lag(Open);
+154        low_pd_dow = lag(Low);
+155        DROP Close Open High Low Close Volume;
+156        run;
+NOTE: DATA WORK.FINAL3
+
+
+NOTE: There were 30 observations read from the data set WORK.DOW.
+NOTE: The data set WORK.FINAL3 has 30 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+157
+158
+159        /* Merging the data on basis of Date */
+160
+161        Data WORK.dummy;
+162        Merge WORK.FINAL3 WORK.FINAL2 WORK.FINAL1;
+163        by Date;
+164        run;
+NOTE: DATA WORK.DUMMY
+
+
+NOTE: There were 30 observations read from the data set WORK.FINAL3.
+NOTE: There were 30 observations read from the data set WORK.FINAL2.
+NOTE: There were 30 observations read from the data set WORK.FINAL1.
+NOTE: The data set WORK.DUMMY has 30 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+165
+166
+167        proc contents data=WORK.dummy;
+168
+169
+170        /* Descriptive Analysis */
+171
+172        ods noproctitle;
+173        ods graphics / imagemap=on;
+174
+175        proc means data=WORK.DUMMY chartype mean std min max n vardef=df;
+NOTE: PROC CONTENTS data=WORK.DUMMY
+
+NOTE: ODS Graphics is ON (format=SVG).
+176        	var close_dow close_crude close_gold;
+177        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+178
+179
+180        /* Correlation Matrix */
+181
+182
+183        ods noproctitle;
+184        ods graphics / imagemap=on;
+NOTE: ODS Graphics is ON (format=SVG).
+185
+186        proc corr data=WORK.DUMMY pearson nosimple noprob plots=none;
+187        	var close_dow close_gold close_crude;
+188        run;
+NOTE: PROC CORR data=WORK.DUMMY
+
+189
+190
+191        /* Hypothesis 1 -- Regression Trees */
+192
+193
+194        proc hpsplit data=WORK.DUMMY MAXDEPTH=3;
+195        model close_dow = close_pd_crude close_pd_gold;
+196        output out=result1;
+197        prune none;
+198        run;
+NOTE: PROC HPSPLIT data=WORK.DUMMY
+
+NOTE: HPSPLIT OUTPUT OUT= dataset written to WORK.RESULT1
+NOTE: PROC HPSPLIT: tree of 15 nodes (8 leaves) written to ods_output/HPSplitTree.tree.json
+NOTE: ODS plot written: ./ods_output/HPSplitTreePlot.svg
+NOTE: ODS plot written: ./ods_output/HPSplitZoomedTree.svg
+NOTE: PROC HPSPLIT completed.
+199
+200
+201
+202
+203
+204
+205        /* Sample technical-indicator data standing in for DOW_Data_TA.csv */
+206
+207        data WORK.DOW_TA;
+208          infile datalines truncover;
+209          length Return $ 4;
+210          input Return $ rsi sma lma adx;
+211          datalines;
+252        ;
+253        run;
+NOTE: DATA WORK.DOW_TA
+
+NOTE: Processing inline DATALINES (40 lines)
+
+NOTE: The data set WORK.DOW_TA has 40 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+254
+255        PROC CONTENTS DATA=WORK.DOW_TA; RUN;
+NOTE: PROC CONTENTS data=WORK.DOW_TA
+
+256
+257        /* CART code -- Classification Trees */
+258
+259        proc hpsplit data=WORK.DOW_TA MAXDEPTH=5;
+260        class Return;
+261        model Return = rsi sma lma adx;
+262        output out=result2;
+263        prune none;
+264        run;
+NOTE: PROC HPSPLIT data=WORK.DOW_TA
+
+NOTE: HPSPLIT OUTPUT OUT= dataset written to WORK.RESULT2
+NOTE: PROC HPSPLIT: tree of 19 nodes (10 leaves) written to ods_output/HPSplitTree1.tree.json
+NOTE: ODS plot written: ./ods_output/HPSplitROCPlot.svg
+NOTE: ODS plot written: ./ods_output/HPSplitTreePlot.svg
+NOTE: ODS plot written: ./ods_output/HPSplitZoomedTree.svg
+NOTE: PROC HPSPLIT completed.
+265
