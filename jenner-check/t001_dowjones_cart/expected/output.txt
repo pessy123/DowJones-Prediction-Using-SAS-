@@ -1,0 +1,314 @@
+                                                   The Jenner System              06:38 Saturday, December 5, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.GOLD              Observations          30
+                          Member Type          DATA                   Variables             6
+                          Engine               PARQUET                Indexes               0
+                          Created              12/05/2026 06:38:40    Deleted Observations  0
+                          Last Modified        12/05/2026 06:38:40    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+ Filename           /tmp/work/r_c98169dbb1bc41ffabdf7bb9865865c1/work/fdecf375-5931-443e-8f10-173a0dde8853/gold.parquet
+ Release Created    1.5.135
+ Host Created       LINUX
+ Inode Number       14867322
+ Access Permission  rw-r--r--
+ File Size (bytes)  4932
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                       #    Variable    Type    Len    Format
+
+                                       5    Close       Num       8
+                                       1    Date        Num       8    YYMMDD10.
+                                       3    High        Num       8
+                                       4    Low         Num       8
+                                       2    Open        Num       8
+                                       6    Volume      Num       8
+
+                                                   The Jenner System              06:38 Saturday, December 5, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.CRUDE             Observations          30
+                          Member Type          DATA                   Variables             6
+                          Engine               PARQUET                Indexes               0
+                          Created              12/05/2026 06:38:40    Deleted Observations  0
+                          Last Modified        12/05/2026 06:38:40    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+Filename           /tmp/work/r_c98169dbb1bc41ffabdf7bb9865865c1/work/fdecf375-5931-443e-8f10-173a0dde8853/crude.parquet
+Release Created    1.5.135
+Host Created       LINUX
+Inode Number       14867324
+Access Permission  rw-r--r--
+File Size (bytes)  4973
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                       #    Variable    Type    Len    Format
+
+                                       5    Close       Num       8
+                                       1    Date        Num       8    YYMMDD10.
+                                       3    High        Num       8
+                                       4    Low         Num       8
+                                       2    Open        Num       8
+                                       6    Volume      Num       8
+
+                                                   The Jenner System              06:38 Saturday, December 5, 2026     3
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.DOW               Observations          30
+                          Member Type          DATA                   Variables             6
+                          Engine               PARQUET                Indexes               0
+                          Created              12/05/2026 06:38:40    Deleted Observations  0
+                          Last Modified        12/05/2026 06:38:40    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+ Filename           /tmp/work/r_c98169dbb1bc41ffabdf7bb9865865c1/work/fdecf375-5931-443e-8f10-173a0dde8853/dow.parquet
+ Release Created    1.5.135
+ Host Created       LINUX
+ Inode Number       14867325
+ Access Permission  rw-r--r--
+ File Size (bytes)  4988
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                       #    Variable    Type    Len    Format
+
+                                       5    Close       Num       8
+                                       1    Date        Num       8    YYMMDD10.
+                                       3    High        Num       8
+                                       4    Low         Num       8
+                                       2    Open        Num       8
+                                       6    Volume      Num       8
+
+                                                   The Jenner System              06:38 Saturday, December 5, 2026     4
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.DUMMY             Observations          30
+                          Member Type          DATA                   Variables             16
+                          Engine               PARQUET                Indexes               0
+                          Created              12/05/2026 06:38:40    Deleted Observations  0
+                          Last Modified        12/05/2026 06:38:40    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+Filename           /tmp/work/r_c98169dbb1bc41ffabdf7bb9865865c1/work/fdecf375-5931-443e-8f10-173a0dde8853/dummy.parquet
+Release Created    1.5.135
+Host Created       LINUX
+Inode Number       14867354
+Access Permission  rw-r--r--
+File Size (bytes)  12433
+
+
+                                       Alphabetic List of Variables and Attributes
+
+                                     #    Variable          Type    Len    Format
+
+                                     7    close_crude       Num       8
+                                     2    close_dow         Num       8
+                                    12    close_gold        Num       8
+                                     8    close_pd_crude    Num       8
+                                     3    close_pd_dow      Num       8
+                                    13    close_pd_gold     Num       8
+                                     1    Date              Num       8    YYMMDD10.
+                                     9    high_pd_crude     Num       8
+                                     4    high_pd_dow       Num       8
+                                    14    high_pd_gold      Num       8
+                                    11    low_pd_crude      Num       8
+                                     6    low_pd_dow        Num       8
+                                    16    low_pd_gold       Num       8
+                                    10    open_pd_crude     Num       8
+                                     5    open_pd_dow       Num       8
+                                    15    open_pd_gold      Num       8
+
+                                                   The Jenner System              06:38 Saturday, December 5, 2026     5
+
+                  Variable                Mean         Std Dev          Minimum          Maximum     N
+                  ------------------------------------------------------------------------------------
+                  close_dow      29537.1096667     776.4159738    28263.9700000    30535.2600000    30
+                  close_crude       53.2830000       1.7262160       49.4300000       56.2400000    30
+                  close_gold      1464.2173333      12.0692976     1447.1700000     1495.7700000    30
+                  ------------------------------------------------------------------------------------
+
+                                                   The Jenner System              06:38 Saturday, December 5, 2026     6
+
+                                       Pearson Correlation Coefficients, N = 30
+
+                                                 close_dow    close_gold   close_crude
+
+                                 close_dow         1.00000      -0.20098      -0.50951
+                                 close_gold       -0.20098       1.00000       0.16502
+                                 close_crude      -0.50951       0.16502       1.00000
+                                                   The Jenner System              06:38 Saturday, December 5, 2026     7
+
+
+Performance Information
+
+Execution Mode                  Single-Machine
+Number of Threads               2
+
+Data Access Information
+
+Data                    Engine  Role    Path
+WORK.DUMMY              PARQUET Input   On Client
+WORK.RESULT1            PARQUET Output  On Client
+
+Model Information
+Response Variable         CLOSE_DOW
+Split Criterion           RSS
+Pruning Method            None
+Max Depth                 3
+Number of Observations    29
+Subtree Evaluation Criterion      None
+Number of Branches                2
+Maximum Tree Depth Requested      3
+Maximum Tree Depth Achieved       3
+Tree Depth                        3
+Number of Leaves Before Pruning   8
+Number of Leaves After Pruning    8
+
+Number of Observations Read               30
+Number of Observations Used               29
+
+Predictors
+    1. CLOSE_PD_CRUDE
+    2. CLOSE_PD_GOLD
+
+Number of Leaves          8
+Final Tree Depth          3
+
+Model-Based Fit Statistics for Selected Tree
+
+  N Leaves          ASE           RSS
+         8  213426.1468  6189358.2563
+
+Variable Importance
+Variable                     Importance       Relative
+close_pd_crude              2376.850881       1.000000
+close_pd_gold               1991.551058       0.837895
+
+                                                   The Jenner System              06:38 Saturday, December 5, 2026     8
+
+                          Data Set Name        WORK.DOW_TA            Observations          40
+                          Member Type          DATA                   Variables             5
+                          Engine               PARQUET                Indexes               0
+                          Created              12/05/2026 06:38:40    Deleted Observations  0
+                          Last Modified        12/05/2026 06:38:40    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Filename           /tmp/work/r_c98169dbb1bc41ffabdf7bb9865865c1/work/fdecf375-5931-443e-8f10-173a0dde8853/dow_ta.parquet
+Release Created    1.5.135
+Host Created       LINUX
+Inode Number       14867358
+Access Permission  rw-r--r--
+File Size (bytes)  4468
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                              #    Variable    Type    Len
+
+                                              5    adx         Num       8
+                                              4    lma         Num       8
+                                              1    Return      Char      4
+                                              2    rsi         Num       8
+                                              3    sma         Num       8
+
+                                                   The Jenner System              06:38 Saturday, December 5, 2026     9
+
+
+Performance Information
+
+Execution Mode                  Single-Machine
+Number of Threads               2
+
+Data Access Information
+
+Data                    Engine  Role    Path
+WORK.DOW_TA             PARQUET Input   On Client
+WORK.RESULT2            PARQUET Output  On Client
+
+Model Information
+Response Variable         RETURN
+Split Criterion           Entropy
+Pruning Method            None
+Max Depth                 5
+Number of Observations    40
+Subtree Evaluation Criterion      None
+Number of Branches                2
+Maximum Tree Depth Requested      5
+Maximum Tree Depth Achieved       5
+Tree Depth                        5
+Number of Leaves Before Pruning   10
+Number of Leaves After Pruning    10
+
+Number of Observations Read               40
+Number of Observations Used               40
+
+Predictors
+    1. RSI
+    2. SMA
+    3. LMA
+    4. ADX
+
+Number of Leaves          10
+Final Tree Depth          5
+
+Model-Based Fit Statistics for Selected Tree
+
+  N Leaves     ASE  Mis-class  Sensitivity  Specificity  Entropy    Gini     RSS     AUC
+        10  0.0375     0.0500       0.9565       0.9412   0.1664  0.0750  3.0000  0.9885
+
+Confusion Matrices
+                 Actual             Down         Up   Error Rate
+Training         Down                 22          1       0.0435
+                 Up                    1         16       0.0588
+
+ROC / AUC by Class
+Class                               AUC
+Down                           0.988491
+Up                             0.988491
+
+Variable Importance
+Variable                     Importance       Relative
+rsi                            3.265136       1.000000
+lma                            1.903289       0.582913
+sma                            1.505449       0.461068
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_dowjones_cart",
+  "source_file": "DowJonesPrediction.sas",
+  "source_blob_sha": "3d986afa993d31c0c8d307968e6c188748cbe9c5",
+  "source_commit": "b48d9a1e786e48478a316065130c3367ae120ec6",
+  "notes": "Gold/crude/Dow lag prep, MEANS, CORR and both HPSPLIT trees; the three price CSVs and the technical-indicator CSV are replaced by small inline datalines samples, analysis steps unchanged."
+}
